@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Aarya 🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{
+  min-height:100vh;
+  background:radial-gradient(circle at top,#10132a,#000);
+  color:#eee;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* floating emojis */
+.float{
+  position:absolute;
+  font-size:18px;
+  opacity:0.35;
+  animation:float 20s linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(110vh) rotate(0deg);opacity:0}
+  20%{opacity:.4}
+  100%{transform:translateY(-10vh) rotate(360deg);opacity:0}
+}
+
+/* card */
+.card{
+  width:95%;
+  max-width:480px;
+  padding:40px 30px;
+  background:rgba(255,255,255,.05);
+  backdrop-filter:blur(22px);
+  border-radius:32px;
+  text-align:center;
+  box-shadow:0 0 90px rgba(255,140,180,.15);
+  animation:rise 1.8s ease;
+}
+@keyframes rise{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* name */
+.name{
+  font-size:36px;
+  font-weight:500;
+  background:linear-gradient(90deg,#ff8fab,#ffd6e8);
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:shine 3s ease-in-out infinite;
+}
+@keyframes shine{
+  0%,100%{text-shadow:0 0 10px rgba(255,160,190,.3)}
+  50%{text-shadow:0 0 28px rgba(255,190,210,.6)}
+}
+
+.sub{opacity:.65;font-size:14px;margin:12px 0 24px;}
+
+.message{
+  font-size:18px;
+  line-height:1.7;
+  min-height:110px;
+}
+
+a.btn{
+  display:inline-block;
+  margin-top:28px;
+  padding:14px 34px;
+  border-radius:40px;
+  background:linear-gradient(45deg,#ff6b81,#ff8fa3);
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+  box-shadow:0 12px 35px rgba(255,105,135,.4);
+}
+
+.footer{margin-top:26px;font-size:11px;opacity:.5;}
+</style>
+</head>
+
+<body>
+
+<script>
+const e1=["✨","🤍","🌙","💫"];
+for(let i=0;i<30;i++){
+  let f=document.createElement("div");
+  f.className="float";
+  f.innerText=e1[Math.floor(Math.random()*e1.length)];
+  f.style.left=Math.random()*100+"vw";
+  f.style.fontSize=14+Math.random()*18+"px";
+  f.style.animationDuration=16+Math.random()*12+"s";
+  document.body.appendChild(f);
+}
+</script>
+
+<div class="card">
+  <div class="name">Aarya</div>
+  <div class="sub">some feelings don’t need words — but I still try</div>
+
+  <div class="message" id="type"></div>
+
+  <a href="feelings.html" class="btn">read softly 🤍</a>
+
+  <div class="footer">love from Shravan · created by Shravan</div>
+</div>
+
+<script>
+const t="Even across distance, your presence feels quietly close to my heart.";
+let i=0;
+function type(){
+  if(i<t.length){
+    document.getElementById("type").innerHTML+=t.charAt(i);
+    i++; setTimeout(type,45);
+  }
+}
+type();
+</script>
+
+</body>
+</html>

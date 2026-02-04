@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Feelings 🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{
+  min-height:100vh;
+  background:linear-gradient(180deg,#0d1024,#000);
+  color:#eee;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+.float{position:absolute;font-size:18px;opacity:.3;animation:float 22s linear infinite;}
+@keyframes float{
+  0%{transform:translateY(110vh);opacity:0}
+  20%{opacity:.35}
+  100%{transform:translateY(-10vh);opacity:0}
+}
+.card{
+  width:95%;
+  max-width:480px;
+  padding:38px 30px;
+  background:rgba(255,255,255,.05);
+  backdrop-filter:blur(20px);
+  border-radius:32px;
+  text-align:center;
+}
+.message{font-size:18px;line-height:1.8;min-height:150px;}
+button,a{
+  margin-top:24px;
+  padding:13px 32px;
+  border-radius:36px;
+  border:none;
+  background:linear-gradient(45deg,#6c8cff,#9fa8ff);
+  color:white;
+  font-size:14px;
+  text-decoration:none;
+  display:inline-block;
+}
+.footer{margin-top:22px;font-size:11px;opacity:.5;}
+</style>
+</head>
+
+<body>
+
+<script>
+const e2=["💖","🫶","🌸","🤍"];
+for(let i=0;i<28;i++){
+  let f=document.createElement("div");
+  f.className="float";
+  f.innerText=e2[Math.floor(Math.random()*e2.length)];
+  f.style.left=Math.random()*100+"vw";
+  f.style.fontSize=14+Math.random()*18+"px";
+  f.style.animationDuration=18+Math.random()*12+"s";
+  document.body.appendChild(f);
+}
+</script>
+
+<div class="card">
+  <div class="message" id="msg"></div>
+
+  <button onclick="next()">more feelings 🤍</button><br>
+  <a href="dreams.html">go gently →</a>
+
+  <div class="footer">love from Shravan · created by Shravan</div>
+</div>
+
+<script>
+const msgs=[
+  "दूरी सिर्फ़ जगहों में होती है, दिलों में नहीं।",
+  "Even miles away, you are my calm.",
+  "तुझी आठवण हळू आहे, पण खोल आहे.",
+  "Loving you feels quiet… and right.",
+  "Some connections don’t ask — they stay."
+];
+let m=0,c=0;
+function typeMsg(){
+  if(c<msgs[m].length){
+    document.getElementById("msg").innerHTML+=msgs[m].charAt(c);
+    c++; setTimeout(typeMsg,40);
+  }
+}
+function next(){
+  m=(m+1)%msgs.length; c=0;
+  document.getElementById("msg").innerHTML="";
+  typeMsg();
+}
+typeMsg();
+</script>
+
+</body>
+</html>

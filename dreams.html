@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Quiet Thoughts 🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{
+  min-height:100vh;
+  background:radial-gradient(circle at top,#080b1a,#000);
+  color:#eee;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+.float{position:absolute;font-size:18px;opacity:.25;animation:drift 26s linear infinite;}
+@keyframes drift{
+  0%{transform:translateX(-10vw) translateY(110vh)}
+  100%{transform:translateX(110vw) translateY(-10vh)}
+}
+.card{
+  width:95%;
+  max-width:500px;
+  padding:42px 32px;
+  background:rgba(255,255,255,.04);
+  backdrop-filter:blur(24px);
+  border-radius:34px;
+  text-align:center;
+}
+.quote{
+  font-size:19px;
+  line-height:1.8;
+  min-height:140px;
+}
+a{margin-top:28px;display:block;color:#aaa;text-decoration:none;}
+.footer{margin-top:22px;font-size:11px;opacity:.5;}
+</style>
+</head>
+
+<body>
+
+<script>
+const e3=["🌌","⭐","💭","✨"];
+for(let i=0;i<26;i++){
+  let f=document.createElement("div");
+  f.className="float";
+  f.innerText=e3[Math.floor(Math.random()*e3.length)];
+  f.style.left=Math.random()*100+"vw";
+  f.style.fontSize=14+Math.random()*20+"px";
+  f.style.animationDuration=22+Math.random()*14+"s";
+  document.body.appendChild(f);
+}
+</script>
+
+<div class="card">
+  <div class="quote" id="q"></div>
+
+  <a href="index.html">← back softly</a>
+
+  <div class="footer">love from Shravan · created by Shravan</div>
+</div>
+
+<script>
+const quotes=[
+  "Some feelings are too gentle to rush.",
+  "Not everything needs a future to feel real.",
+  "Calm connections are the rarest kind.",
+  "If a thought feels peaceful, I let it stay.",
+  "Love doesn’t always speak. Sometimes it just exists."
+];
+let qi=0, qc=0;
+function typeQ(){
+  if(qc<quotes[qi].length){
+    document.getElementById("q").innerHTML+=quotes[qi].charAt(qc);
+    qc++; setTimeout(typeQ,45);
+  }
+}
+setInterval(()=>{
+  qi=(qi+1)%quotes.length;
+  qc=0;
+  document.getElementById("q").innerHTML="";
+  typeQ();
+},6000);
+typeQ();
+</script>
+
+</body>
+</html>
